@@ -225,6 +225,7 @@ public class UnusedImportsCheckTest extends AbstractModuleTestSupport {
             TokenTypes.OBJBLOCK,
             TokenTypes.SLIST,
             TokenTypes.BLOCK_COMMENT_BEGIN,
+            TokenTypes.SINGLE_LINE_COMMENT,
         };
 
         assertWithMessage("Default required tokens are invalid")
@@ -244,6 +245,7 @@ public class UnusedImportsCheckTest extends AbstractModuleTestSupport {
             TokenTypes.OBJBLOCK,
             TokenTypes.SLIST,
             TokenTypes.BLOCK_COMMENT_BEGIN,
+            TokenTypes.SINGLE_LINE_COMMENT,
         };
 
         assertWithMessage("Default acceptable tokens are invalid")
@@ -501,6 +503,34 @@ public class UnusedImportsCheckTest extends AbstractModuleTestSupport {
                 .that(exc.getMessage())
                 .contains("EQUALS");
         }
+    }
+
+    @Test
+    public void testMarkdownJavadoc() throws Exception {
+        final String[] expected = {
+            "18:8: " + getCheckMessage(MSG_KEY, "java.util.Locale"),
+            "20:8: " + getCheckMessage(MSG_KEY, "java.util.Properties"),
+            "26:8: " + getCheckMessage(MSG_KEY, "java.util.concurrent.atomic.AtomicBoolean"),
+            "27:8: " + getCheckMessage(MSG_KEY, "java.util.concurrent.atomic.AtomicInteger"),
+            "28:8: " + getCheckMessage(MSG_KEY, "java.util.concurrent.atomic.AtomicLong"),
+            "29:8: " + getCheckMessage(MSG_KEY, "java.util.regex.Matcher"),
+            "31:8: " + getCheckMessage(MSG_KEY, "java.util.stream.Stream"),
+            "32:8: " + getCheckMessage(MSG_KEY, "java.util.function.Function"),
+            "33:8: " + getCheckMessage(MSG_KEY, "java.util.Optional"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputUnusedImportsMarkdownJavadoc.java"), expected);
+    }
+
+    @Test
+    public void testMarkdownJavadocWithoutProcessJavadoc() throws Exception {
+        final String[] expected = {
+            "10:8: " + getCheckMessage(MSG_KEY, "java.util.Queue"),
+            "11:8: " + getCheckMessage(MSG_KEY, "java.util.concurrent.ConcurrentHashMap"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputUnusedImportsMarkdownJavadocWithoutProcessJavadoc.java"),
+                expected);
     }
 
 }
