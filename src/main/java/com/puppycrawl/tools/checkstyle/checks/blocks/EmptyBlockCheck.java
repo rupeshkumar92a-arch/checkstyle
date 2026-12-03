@@ -29,6 +29,7 @@ import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.CodePointUtil;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 
 /**
  * <div>
@@ -162,7 +163,8 @@ public class EmptyBlockCheck extends AbstractCheck {
         final DetailAST rcurlyAST;
 
         if (rightCurly == null) {
-            rcurlyAST = slistAST.getParent().findFirstToken(TokenTypes.RCURLY);
+            final DetailAST parent = NullUtil.notNull(slistAST.getParent());
+            rcurlyAST = NullUtil.notNull(parent.findFirstToken(TokenTypes.RCURLY));
         }
         else {
             rcurlyAST = rightCurly;

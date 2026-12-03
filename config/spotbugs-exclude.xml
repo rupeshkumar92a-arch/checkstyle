@@ -615,12 +615,6 @@
         </Or>
       </And>
       <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.blocks.EmptyBlockCheck"/>
-        <Or>
-          <Method name="hasText"/>
-        </Or>
-      </And>
-      <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.blocks.NeedBracesCheck"/>
         <Or>
           <Method name="isSingleLineIf"/>
